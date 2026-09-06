@@ -3,6 +3,10 @@
 import { useState, useCallback } from "react";
 import { MdContentCopy, MdCheck, MdSwapVert } from "react-icons/md";
 
+interface Props {
+  locale?: string;
+}
+
 interface UnitDef {
   label: string;
   toBase: (v: number) => number;
@@ -21,7 +25,8 @@ type CategoryKey =
   | "pressure";
 
 interface Category {
-  label: string;
+  labelEs: string;
+  labelEn: string;
   units: UnitDef[];
 }
 
@@ -33,7 +38,8 @@ const linear =
 
 const CATEGORIES: Record<CategoryKey, Category> = {
   length: {
-    label: "Longitud",
+    labelEs: "Longitud",
+    labelEn: "Length",
     units: [
       { label: "Nanómetro (nm)", ...linear(1e-9) },
       { label: "Micrómetro (μm)", ...linear(1e-6) },
@@ -50,7 +56,8 @@ const CATEGORIES: Record<CategoryKey, Category> = {
     ],
   },
   weight: {
-    label: "Masa / Peso",
+    labelEs: "Masa / Peso",
+    labelEn: "Mass / Weight",
     units: [
       { label: "Microgramo (μg)", ...linear(1e-9) },
       { label: "Miligramo (mg)", ...linear(1e-6) },
@@ -65,16 +72,34 @@ const CATEGORIES: Record<CategoryKey, Category> = {
     ],
   },
   temperature: {
-    label: "Temperatura",
+    labelEs: "Temperatura",
+    labelEn: "Temperature",
     units: [
-      { label: "Celsius (°C)", toBase: (v) => v, fromBase: (v) => v },
-      { label: "Fahrenheit (°F)", toBase: (v) => (v - 32) * (5 / 9), fromBase: (v) => v * (9 / 5) + 32 },
-      { label: "Kelvin (K)", toBase: (v) => v - 273.15, fromBase: (v) => v + 273.15 },
-      { label: "Rankine (°R)", toBase: (v) => (v - 491.67) * (5 / 9), fromBase: (v) => (v + 273.15) * (9 / 5) },
+      {
+        label: "Celsius (°C)",
+        toBase: (v) => v,
+        fromBase: (v) => v,
+      },
+      {
+        label: "Fahrenheit (°F)",
+        toBase: (v) => (v - 32) * (5 / 9),
+        fromBase: (v) => v * (9 / 5) + 32,
+      },
+      {
+        label: "Kelvin (K)",
+        toBase: (v) => v - 273.15,
+        fromBase: (v) => v + 273.15,
+      },
+      {
+        label: "Rankine (°R)",
+        toBase: (v) => (v - 491.67) * (5 / 9),
+        fromBase: (v) => (v + 273.15) * (9 / 5),
+      },
     ],
   },
   area: {
-    label: "Área",
+    labelEs: "Área",
+    labelEn: "Area",
     units: [
       { label: "mm²", ...linear(1e-6) },
       { label: "cm²", ...linear(1e-4) },
@@ -89,7 +114,8 @@ const CATEGORIES: Record<CategoryKey, Category> = {
     ],
   },
   volume: {
-    label: "Volumen",
+    labelEs: "Volumen",
+    labelEn: "Volume",
     units: [
       { label: "Mililitro (ml)", ...linear(0.001) },
       { label: "Litro (l)", ...linear(1) },
@@ -107,7 +133,8 @@ const CATEGORIES: Record<CategoryKey, Category> = {
     ],
   },
   speed: {
-    label: "Velocidad",
+    labelEs: "Velocidad",
+    labelEn: "Speed",
     units: [
       { label: "m/s", ...linear(1) },
       { label: "km/h", ...linear(1 / 3.6) },
@@ -119,7 +146,8 @@ const CATEGORIES: Record<CategoryKey, Category> = {
     ],
   },
   storage: {
-    label: "Almacenamiento digital",
+    labelEs: "Almacenamiento digital",
+    labelEn: "Digital storage",
     units: [
       { label: "Bit (b)", ...linear(1) },
       { label: "Byte (B)", ...linear(8) },
@@ -137,7 +165,8 @@ const CATEGORIES: Record<CategoryKey, Category> = {
     ],
   },
   time: {
-    label: "Tiempo",
+    labelEs: "Tiempo",
+    labelEn: "Time",
     units: [
       { label: "Nanosegundo (ns)", ...linear(1e-9) },
       { label: "Microsegundo (μs)", ...linear(1e-6) },
@@ -154,7 +183,8 @@ const CATEGORIES: Record<CategoryKey, Category> = {
     ],
   },
   pressure: {
-    label: "Presión",
+    labelEs: "Presión",
+    labelEn: "Pressure",
     units: [
       { label: "Pascal (Pa)", ...linear(1) },
       { label: "Kilopascal (kPa)", ...linear(1000) },
@@ -179,7 +209,8 @@ function fmt(n: number): string {
   return n.toPrecision(7).replace(/\.?0+$/, "");
 }
 
-export default function UnitConverter() {
+export default function UnitConverter({ locale }: Props) {
+  const isEs = locale === "es";
   const [cat, setCat] = useState<CategoryKey>("length");
   const [fromIdx, setFromIdx] = useState(4);
   const [toIdx, setToIdx] = useState(3);
@@ -188,6 +219,7 @@ export default function UnitConverter() {
 
   const category = CATEGORIES[cat];
   const units = category.units;
+
   const numVal = parseFloat(value.replace(",", "."));
 
   const convert = useCallback(
@@ -234,16 +266,26 @@ export default function UnitConverter() {
                 : "bg-surface/60 text-text-muted hover:text-text"
             }`}
           >
-            {CATEGORIES[k].label}
+            {isEs ? CATEGORIES[k].labelEs : CATEGORIES[k].labelEn}
           </button>
         ))}
       </div>
 
       <div className="grid gap-3 sm:grid-cols-[1fr_auto_1fr]">
         <div className="space-y-2">
-          <label className="block text-xs font-semibold text-text-muted uppercase tracking-wider">Desde</label>
-          <select value={fromIdx} onChange={(e) => setFromIdx(Number(e.target.value))} className="w-full rounded-xl border border-border/30 bg-surface/60 px-3 py-2.5 text-sm text-white outline-none focus:border-primary/50">
-            {units.map((u, i) => <option key={i} value={i}>{u.label}</option>)}
+          <label className="block text-xs font-semibold text-text-muted uppercase tracking-wider">
+            {isEs ? "Desde" : "From"}
+          </label>
+          <select
+            value={fromIdx}
+            onChange={(e) => setFromIdx(Number(e.target.value))}
+            className="w-full rounded-xl border border-border/30 bg-surface/60 px-3 py-2.5 text-sm text-white outline-none focus:border-primary/50"
+          >
+            {units.map((u, i) => (
+              <option key={i} value={i}>
+                {u.label}
+              </option>
+            ))}
           </select>
           <input
             type="number"
@@ -255,20 +297,39 @@ export default function UnitConverter() {
         </div>
 
         <div className="flex items-center justify-center pt-6">
-          <button onClick={swap} className="rounded-xl border border-border/30 bg-surface/60 p-2.5 text-text-muted transition-colors hover:border-primary/40 hover:text-primary" title="Intercambiar">
+          <button
+            onClick={swap}
+            className="rounded-xl border border-border/30 bg-surface/60 p-2.5 text-text-muted transition-colors hover:border-primary/40 hover:text-primary"
+            title={isEs ? "Intercambiar" : "Swap"}
+          >
             <MdSwapVert className="text-xl" />
           </button>
         </div>
 
         <div className="space-y-2">
-          <label className="block text-xs font-semibold text-text-muted uppercase tracking-wider">Hasta</label>
-          <select value={toIdx} onChange={(e) => setToIdx(Number(e.target.value))} className="w-full rounded-xl border border-border/30 bg-surface/60 px-3 py-2.5 text-sm text-white outline-none focus:border-primary/50">
-            {units.map((u, i) => <option key={i} value={i}>{u.label}</option>)}
+          <label className="block text-xs font-semibold text-text-muted uppercase tracking-wider">
+            {isEs ? "Hasta" : "To"}
+          </label>
+          <select
+            value={toIdx}
+            onChange={(e) => setToIdx(Number(e.target.value))}
+            className="w-full rounded-xl border border-border/30 bg-surface/60 px-3 py-2.5 text-sm text-white outline-none focus:border-primary/50"
+          >
+            {units.map((u, i) => (
+              <option key={i} value={i}>
+                {u.label}
+              </option>
+            ))}
           </select>
           <div className="flex items-center justify-between rounded-xl border border-primary/30 bg-primary/5 px-4 py-2.5">
-            <span className="text-xl font-bold text-white">{result !== null ? fmt(result) : "—"}</span>
+            <span className="text-xl font-bold text-white">
+              {result !== null ? fmt(result) : "—"}
+            </span>
             {result !== null && (
-              <button onClick={() => copyResult(result, -1)} className="ml-2 rounded-lg p-1 text-text-muted/60 transition-colors hover:text-primary">
+              <button
+                onClick={() => copyResult(result, -1)}
+                className="ml-2 rounded-lg p-1 text-text-muted/60 transition-colors hover:text-primary"
+              >
                 {copied === -1 ? <MdCheck className="text-primary" /> : <MdContentCopy />}
               </button>
             )}
@@ -279,16 +340,31 @@ export default function UnitConverter() {
       {allResults && (
         <div className="rounded-2xl border border-border/20 bg-surface/30 overflow-hidden">
           <p className="border-b border-border/20 px-4 py-2.5 text-xs font-semibold text-text-muted uppercase tracking-wider">
-            Todos los resultados (desde {units[fromIdx].label})
+            {isEs ? "Todos los resultados" : "All results"} ({isEs ? "desde" : "from"}{" "}
+            {units[fromIdx].label})
           </p>
           <div className="divide-y divide-border/10 max-h-80 overflow-y-auto">
             {allResults.map(({ label, val }, i) => (
-              <div key={i} className={`flex items-center justify-between px-4 py-2.5 transition-colors hover:bg-primary/5 ${i === fromIdx ? "bg-primary/5" : ""}`}>
+              <div
+                key={i}
+                className={`flex items-center justify-between px-4 py-2.5 transition-colors hover:bg-primary/5 ${
+                  i === fromIdx ? "bg-primary/5" : ""
+                }`}
+              >
                 <span className="text-sm text-text-muted">{label}</span>
                 <div className="flex items-center gap-2">
-                  <span className={`text-sm font-semibold ${i === fromIdx ? "text-primary" : "text-white"}`}>{fmt(val)}</span>
-                  <button onClick={() => copyResult(val, i)} className="rounded p-0.5 text-text-muted/40 transition-colors hover:text-primary">
-                    {copied === i ? <MdCheck className="text-sm text-primary" /> : <MdContentCopy className="text-sm" />}
+                  <span className={`text-sm font-semibold ${i === fromIdx ? "text-primary" : "text-white"}`}>
+                    {fmt(val)}
+                  </span>
+                  <button
+                    onClick={() => copyResult(val, i)}
+                    className="rounded p-0.5 text-text-muted/40 transition-colors hover:text-primary"
+                  >
+                    {copied === i ? (
+                      <MdCheck className="text-sm text-primary" />
+                    ) : (
+                      <MdContentCopy className="text-sm" />
+                    )}
                   </button>
                 </div>
               </div>

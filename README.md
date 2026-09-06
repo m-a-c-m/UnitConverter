@@ -1,6 +1,6 @@
-# 📐 Convertidor de Unidades Gratis Online
+# Unit Converter — Free Online Tool
 
-**Free Unit Converter.** Convert over 80 units across 9 categories: length, weight, temperature, area, volume, speed, digital storage, time and pressure. All results shown simultaneously. No sign-up, no ads, 100% client-side.
+**Unit Converter.** Convert length, weight, temperature, area, volume, speed, digital storage, time and pressure. Over 80 units. No sign-up, no ads, 100% client-side.
 
 🌐 **Demo en vivo / Live demo:** [miguelacm.es/tools/unit-converter](https://miguelacm.es/tools/unit-converter)
 
@@ -13,16 +13,9 @@
 
 ## ✨ Features
 
-- **9 categorías / 9 categories:** Length, mass/weight, temperature, area, volume, speed, digital storage, time, pressure
-- **+80 unidades / 80+ units:** Full table of all units in the selected category shown at once
-- **Tabla simultánea / Simultaneous results:** All units displayed at the same time — no need to convert one by one
-- **Swap:** One-click to swap from/to units
-- **Copia / Copy:** Copy any result to clipboard instantly
-- **Notación científica / Scientific notation:** Auto-switches for very large or small values
-- **Temperatura exacta / Exact temperature:** Algebraic formulas (not factors) for Celsius, Fahrenheit, Kelvin, Rankine
-- **Sin servidor / Zero server:** All conversion runs in the browser — no data sent anywhere
-- **Embebible / Embeddable:** Use it as an iframe on any website
-- **Open source:** MIT license, use it freely
+- **📏 9 categories:** Length, weight, temperature, area, volume, speed, storage, time and pressure.
+- **⚡ 80+ units:** Convert any pair instantly with precise conversion factors.
+- **🔒 100% private:** All conversions run locally in your browser.
 
 ---
 
@@ -48,15 +41,13 @@ NEXT_PUBLIC_EMBED_URL=https://miguelacm.es/embed/unit-converter
 
 ## 📦 Embed on your website
 
-### Iframe (plug & play)
-
 ```html
 <iframe
   src="https://miguelacm.es/embed/unit-converter"
   width="100%"
   height="700"
   style="border:none;border-radius:12px;"
-  title="Convertidor de Unidades — miguelacm.es"
+  title="Unit Converter — miguelacm.es"
   loading="lazy"
 ></iframe>
 ```
@@ -65,11 +56,11 @@ NEXT_PUBLIC_EMBED_URL=https://miguelacm.es/embed/unit-converter
 
 ```html
 <a href="https://miguelacm.es/tools/unit-converter" target="_blank" rel="noopener">
-  Convertidor de unidades gratis por MACM
+  Unit Converter — free tool by MACM
 </a>
 ```
 
-> 💡 The link option generates a real backlink that benefits the project. Recommended if your platform supports custom HTML.
+> 💡 The link option generates a real backlink that benefits the project.
 
 ---
 
@@ -77,7 +68,7 @@ NEXT_PUBLIC_EMBED_URL=https://miguelacm.es/embed/unit-converter
 
 | Technology | Version | Purpose |
 |---|---|---|
-| [Next.js](https://nextjs.org) | 16 | React framework + SSG |
+| [Next.js](https://nextjs.org) | 16 | React framework |
 | [TypeScript](https://www.typescriptlang.org) | 5 | Type safety |
 | [Tailwind CSS](https://tailwindcss.com) | 4 | Styling |
 | [react-icons](https://react-icons.github.io/react-icons/) | 5 | Icons |

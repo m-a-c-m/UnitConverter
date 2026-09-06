@@ -1,30 +1,26 @@
-import UnitConverter from "@/components/UnitConverter";
-import { MdStraighten } from "react-icons/md";
+import type { Metadata } from "next";
+import Tool from "@/components/UnitConverter";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://miguelacm.es/tools/unit-converter";
 const EMBED_URL = process.env.NEXT_PUBLIC_EMBED_URL || "https://miguelacm.es/embed/unit-converter";
 
+export const metadata: Metadata = {
+  title: "Unit Converter — Free Online Tool",
+  description: "Convert length, weight, temperature, area, volume, speed, digital storage, time and pressure. Over 80 units.",
+  alternates: { canonical: SITE_URL },
+};
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "Convertidor de Unidades Gratis Online",
+  name: "Unit Converter",
   url: SITE_URL,
-  description:
-    "Convierte más de 80 unidades en 9 categorías: longitud, peso, temperatura, área, volumen, velocidad, almacenamiento digital, tiempo y presión. Sin registro, 100% en el navegador.",
+  description: "Convert length, weight, temperature, area, volume, speed, digital storage, time and pressure. Over 80 units.",
   applicationCategory: "UtilityApplication",
   operatingSystem: "Web",
-  inLanguage: "es-ES",
+  inLanguage: "en",
   offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
   author: { "@type": "Person", name: "Miguel Ángel Colorado Marin", url: "https://miguelacm.es" },
-  featureList: [
-    "9 categorías: longitud, peso, temperatura, área, volumen, velocidad, almacenamiento, tiempo, presión",
-    "Más de 80 unidades en total",
-    "Tabla de todos los resultados simultáneos",
-    "Botón de intercambio (swap) de unidades",
-    "Copia resultado al portapapeles",
-    "Notación científica para valores extremos",
-    "Sin registro, 100% en el navegador",
-  ],
 };
 
 export default function Home() {
@@ -32,50 +28,23 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <main className="min-h-screen px-4 py-12">
-        <div className="mx-auto max-w-3xl">
+        <div className="mx-auto max-w-4xl">
           <div className="mb-10 text-center">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-sm text-primary">
-              <MdStraighten className="text-base" />
-              Herramienta gratuita · Código abierto
-            </div>
-            <h1 className="mb-3 text-4xl font-bold text-white md:text-5xl">
-              Convertidor de Unidades
-            </h1>
-            <p className="mb-2 text-lg text-text-muted">
-              Convierte más de 80 unidades en 9 categorías al instante, con tabla de resultados completa.
-            </p>
-            <p className="text-sm text-text-muted/60">
-              Hecho por{" "}
-              <a href="https://miguelacm.es" target="_blank" rel="noopener noreferrer" className="gradient-text font-medium hover:opacity-80 transition-opacity">
-                MACM
-              </a>{" "}
-              · Sin registro · Sin anuncios · 100% en el navegador
-            </p>
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-sm text-primary">Free tool · Open source</div>
+            <h1 className="mb-3 text-4xl font-bold text-white md:text-5xl">Unit Converter</h1>
+            <p className="mb-2 text-lg text-text-muted">Convert length, weight, temperature, area, volume, speed, digital storage, time and pressure. Over 80 units.</p>
+            <p className="text-sm text-text-muted/60">By{" "}<a href="https://miguelacm.es" target="_blank" rel="noopener noreferrer" className="gradient-text font-medium hover:opacity-80 transition-opacity">MACM</a>{" "}· No sign-up · No ads</p>
           </div>
 
-          <div className="glass rounded-2xl border border-border/20 p-6 md:p-8">
-            <UnitConverter />
-          </div>
+          <div className="glass rounded-2xl border border-border/20 p-6 md:p-8"><Tool locale="en" /></div>
 
           <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
             {[
-              {
-                icon: "📐",
-                title: "9 categorías",
-                desc: "Longitud, masa/peso, temperatura, área, volumen, velocidad, almacenamiento digital, tiempo y presión. Todo en una sola herramienta.",
-              },
-              {
-                icon: "⚡",
-                title: "Resultados simultáneos",
-                desc: "Ver todos los resultados a la vez en la tabla inferior. No necesitas convertir una a una — todas las unidades de la categoría se muestran de golpe.",
-              },
-              {
-                icon: "📋",
-                title: "Copia al instante",
-                desc: "Botón de copia en cada resultado para llevar el valor al portapapeles sin seleccionar texto. Compatible con notación científica para valores extremos.",
-              },
+            { icon: "📏", title: "9 categories", desc: "Length, weight, temperature, area, volume, speed, storage, time and pressure." },
+            { icon: "⚡", title: "80+ units", desc: "Convert any pair instantly with precise conversion factors." },
+            { icon: "🔒", title: "100% private", desc: "All conversions run locally in your browser." },
             ].map((item) => (
-              <div key={item.icon} className="glass rounded-xl border border-border/15 p-5">
+              <div key={item.icon + item.title} className="glass rounded-xl border border-border/15 p-5">
                 <span className="mb-3 block text-2xl">{item.icon}</span>
                 <h3 className="mb-1 font-semibold text-white">{item.title}</h3>
                 <p className="text-sm text-text-muted leading-relaxed">{item.desc}</p>
@@ -84,69 +53,15 @@ export default function Home() {
           </div>
 
           <div className="mt-8 rounded-xl border border-border/20 bg-white/3 p-6">
-            <h2 className="mb-4 text-lg font-semibold text-white">Cómo usar el convertidor</h2>
-            <ol className="space-y-3">
-              {[
-                { n: 1, text: "Selecciona la categoría de unidades usando los botones superiores (longitud, temperatura, velocidad, etc.)." },
-                { n: 2, text: "Elige la unidad de origen en el selector izquierdo e introduce el valor que quieres convertir." },
-                { n: 3, text: "Selecciona la unidad de destino en el selector derecho — el resultado aparece instantáneamente." },
-                { n: 4, text: "Consulta la tabla inferior para ver el valor convertido a todas las unidades de esa categoría a la vez." },
-              ].map((step) => (
-                <li key={step.n} className="flex gap-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/20 text-xs font-bold text-primary">{step.n}</span>
-                  <p className="text-sm text-text-muted leading-relaxed">{step.text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <div className="mt-8 space-y-4">
-            <h2 className="text-lg font-semibold text-white">Preguntas frecuentes</h2>
-            {[
-              {
-                q: "¿Cuántas unidades incluye el convertidor?",
-                a: "Más de 80 unidades repartidas en 9 categorías: longitud (12 unidades), masa/peso (10), temperatura (4), área (10), volumen (13), velocidad (7), almacenamiento digital (13), tiempo (12) y presión (8).",
-              },
-              {
-                q: "¿Cómo se convierte la temperatura?",
-                a: "La temperatura usa fórmulas algebraicas exactas, no factores lineales. Por ejemplo, de Celsius a Fahrenheit: (°C × 9/5) + 32. Se incluyen Celsius, Fahrenheit, Kelvin y Rankine.",
-              },
-              {
-                q: "¿Qué significa la notación científica en los resultados?",
-                a: "Para valores muy grandes (≥1×10¹⁵) o muy pequeños (<1×10⁻⁶), el convertidor muestra notación científica automáticamente. Por ejemplo, 1 año luz = 9.461e+15 metros.",
-              },
-              {
-                q: "¿Es preciso para uso profesional?",
-                a: "Sí. Los factores de conversión siguen los estándares internacionales SI. La precisión es de hasta 7 cifras significativas, suficiente para la mayoría de aplicaciones de ingeniería, ciencia y cotidianas.",
-              },
-              {
-                q: "¿Puedo embeber el convertidor en mi web?",
-                a: "Sí, con el iframe de la sección inferior. Es gratuito y con atribución a MACM.",
-              },
-            ].map((item) => (
-              <div key={item.q} className="rounded-xl border border-border/20 bg-white/3 p-5">
-                <h3 className="mb-2 font-medium text-white">{item.q}</h3>
-                <p className="text-sm text-text-muted leading-relaxed">{item.a}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-8 rounded-xl border border-border/20 bg-white/3 p-6">
-            <h2 className="mb-2 font-semibold text-white">Integra el convertidor en tu web</h2>
-            <p className="mb-4 text-sm text-text-muted">
-              Puedes embeber este convertidor de unidades en cualquier web con un simple iframe.
-            </p>
+            <h2 className="mb-2 font-semibold text-white">Embed this tool on your website</h2>
+            <p className="mb-4 text-sm text-text-muted">Add Unit Converter to any page with a simple iframe, or link to it with attribution.</p>
             <div className="mb-3 rounded-lg bg-black/40 p-3">
-              <p className="mb-1 text-xs text-text-muted/60">Iframe (integración directa):</p>
-              <code className="text-xs text-green-400 break-all">
-                {`<iframe src="${EMBED_URL}" width="100%" height="700" style="border:none;border-radius:12px;" title="Convertidor de Unidades — miguelacm.es" loading="lazy"></iframe>`}
-              </code>
+              <p className="mb-1 text-xs text-text-muted/60">Iframe (plug & play):</p>
+              <code className="text-xs text-green-400 break-all">{`<iframe src="${EMBED_URL}" width="100%" height="700" style="border:none;border-radius:12px;" title="Unit Converter — miguelacm.es" loading="lazy"></iframe>`}</code>
             </div>
             <div className="rounded-lg bg-black/40 p-3">
-              <p className="mb-1 text-xs text-text-muted/60">Enlace con atribución (recomendado para backlink):</p>
-              <code className="text-xs text-green-400 break-all">
-                {`<a href="${SITE_URL}" target="_blank" rel="noopener">Convertidor de unidades gratis por MACM</a>`}
-              </code>
+              <p className="mb-1 text-xs text-text-muted/60">Link with attribution (recommended for backlink):</p>
+              <code className="text-xs text-green-400 break-all">{`<a href="${SITE_URL}" target="_blank" rel="noopener">Unit Converter — free tool by MACM</a>`}</code>
             </div>
           </div>
         </div>
